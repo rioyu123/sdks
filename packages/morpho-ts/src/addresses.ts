@@ -59,6 +59,8 @@ export interface ChainAddresses {
   readonly bundles?: {
     /** VaultExitBundlesV1 periphery contract for force-withdraw and in-kind redemption vault-exit flows. */
     readonly vaultExitBundlesV1: `0x${string}`;
+    /** BlueBundlesV1 fixed Morpho Blue action periphery. */
+    readonly blueBundlesV1?: `0x${string}`;
   };
   /** AdaptiveCurveIrm contract that lets Morpho update utilization-responsive borrow rates per market. */
   adaptiveCurveIrm: `0x${string}`;

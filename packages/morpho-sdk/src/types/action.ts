@@ -263,6 +263,66 @@ export interface BlueRepayWithdrawCollateralAction
     }
   > {}
 
+/** BlueBundlesV1 action metadata. */
+export interface BlueBundlesV1SupplyAction
+  extends BaseAction<
+    "blueBundlesV1Supply",
+    {
+      readonly market: Hex;
+      readonly assets: bigint;
+      readonly onBehalf: Address;
+      readonly deadline: bigint;
+    }
+  > {}
+/** BlueBundlesV1 action metadata. */
+export interface BlueBundlesV1SupplyCollateralAndBorrowAction
+  extends BaseAction<
+    "blueBundlesV1SupplyCollateralAndBorrow",
+    {
+      readonly market: Hex;
+      readonly collateralAssets: bigint;
+      readonly borrowAssets: bigint;
+      readonly onBehalf: Address;
+      readonly deadline: bigint;
+    }
+  > {}
+/** BlueBundlesV1 action metadata. */
+export interface BlueBundlesV1RepayAndWithdrawCollateralAction
+  extends BaseAction<
+    "blueBundlesV1RepayAndWithdrawCollateral",
+    {
+      readonly market: Hex;
+      readonly repayAssets: bigint;
+      readonly repayShares: bigint;
+      readonly collateralAssets: bigint;
+      readonly onBehalf: Address;
+      readonly deadline: bigint;
+    }
+  > {}
+/** BlueBundlesV1 action metadata. */
+export interface BlueBundlesV1WithdrawAction
+  extends BaseAction<
+    "blueBundlesV1Withdraw",
+    {
+      readonly market: Hex;
+      readonly withdrawAssets: bigint;
+      readonly withdrawShares: bigint;
+      readonly onBehalf: Address;
+      readonly deadline: bigint;
+    }
+  > {}
+/** BlueBundlesV1 action metadata. */
+export interface BlueBundlesV1MigrateBorrowPositionAction
+  extends BaseAction<
+    "blueBundlesV1MigrateBorrowPosition",
+    {
+      readonly sourceMarket: Hex;
+      readonly destinationMarket: Hex;
+      readonly onBehalf: Address;
+      readonly deadline: bigint;
+    }
+  > {}
+
 export interface BlueRefinanceAction
   extends BaseAction<
     "blueRefinance",
@@ -503,6 +563,11 @@ export type TransactionAction =
   | BlueRepayAction
   | BlueWithdrawCollateralAction
   | BlueRepayWithdrawCollateralAction
+  | BlueBundlesV1SupplyAction
+  | BlueBundlesV1SupplyCollateralAndBorrowAction
+  | BlueBundlesV1RepayAndWithdrawCollateralAction
+  | BlueBundlesV1WithdrawAction
+  | BlueBundlesV1MigrateBorrowPositionAction
   | BlueRefinanceAction
   | BlueAuthorizationAction
   | MidnightAuthorizationAction
