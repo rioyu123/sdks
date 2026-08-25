@@ -16,7 +16,7 @@ const id = 31337938,
     rpcUrls: { default: { http: ["http://localhost"] } },
   } as const,
   b = getAddress("0x00000000000000000000000000000000000000b2"),
-  u = getAddress("0x00000000000000000000000000000000000000a2"),
+  u = getAddress("0x00000000000000000000000000000000000000A2"),
   m = new MarketParams({
     loanToken: getAddress("0x0000000000000000000000000000000000000031"),
     collateralToken: getAddress("0x0000000000000000000000000000000000000032"),
