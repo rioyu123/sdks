@@ -54,6 +54,7 @@ export const encodeErc20Approval = (
       "midnight",
       "midnightBundles",
       "vaultExitBundlesV1",
+      "blueBundlesV1",
     ],
   });
 

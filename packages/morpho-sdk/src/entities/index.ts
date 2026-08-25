@@ -66,6 +66,7 @@ export {
   WrappedToken,
 } from "@morpho-org/blue-sdk";
 export { MorphoBlue } from "./blue/index.js";
+export * from "./blueBundlesV1/index.js";
 export * from "./midnight/index.js";
 export { MorphoVaultV1 } from "./vaultV1/index.js";
 export {

@@ -6,6 +6,7 @@ import type {
   VaultV1Actions,
   VaultV2Actions,
 } from "../actions/index.js";
+import type { BlueBundlesV1Actions } from "../entities/blueBundlesV1/index.js";
 import type { Metadata } from "./index.js";
 
 /**
@@ -25,4 +26,5 @@ export interface MorphoClientType {
   vaultV2: (vault: Address, chainId: number) => VaultV2Actions;
   blue: (marketParams: MarketParams, chainId: number) => BlueActions;
   midnight: (chainId: number) => MidnightActions;
+  blueBundlesV1: (chainId: number) => BlueBundlesV1Actions;
 }

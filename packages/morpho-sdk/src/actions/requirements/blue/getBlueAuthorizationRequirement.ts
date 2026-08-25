@@ -57,6 +57,7 @@ export const getBlueAuthorizationRequirement = async (params: {
   chainId: number;
   userAddress: Address;
   supportSignature?: boolean;
+  authorized?: Address;
 }): Promise<
   | Readonly<Transaction<BlueAuthorizationAction>>
   | Requirement<AuthorizationRequirementSignature>
@@ -73,6 +74,7 @@ export const getBlueAuthorizationRequirement = async (params: {
     bundler3: { generalAdapter1 },
   } = getChainAddresses(chainId);
 
+  const authorized = params.authorized ?? generalAdapter1;
   const pc = viemClient.extend(publicActions);
 
   if (supportSignature) {
@@ -85,7 +87,7 @@ export const getBlueAuthorizationRequirement = async (params: {
         address: morpho,
         abi: blueAbi,
         functionName: "isAuthorized",
-        args: [userAddress, generalAdapter1],
+        args: [userAddress, authorized],
       }),
       pc.readContract({
         address: morpho,
@@ -100,7 +102,7 @@ export const getBlueAuthorizationRequirement = async (params: {
     }
 
     return encodeBlueSignatureAuthorization(viemClient, {
-      authorized: generalAdapter1,
+      authorized,
       chainId,
       nonce,
     });
@@ -110,7 +112,7 @@ export const getBlueAuthorizationRequirement = async (params: {
     address: morpho,
     abi: blueAbi,
     functionName: "isAuthorized",
-    args: [userAddress, generalAdapter1],
+    args: [userAddress, authorized],
   });
 
   if (isAuthorized) {
@@ -122,13 +124,13 @@ export const getBlueAuthorizationRequirement = async (params: {
     data: encodeFunctionData({
       abi: blueAbi,
       functionName: "setAuthorization",
-      args: [generalAdapter1, true],
+      args: [authorized, true],
     }),
     value: 0n,
     action: {
       type: "blueAuthorization" as const,
       args: {
-        authorized: generalAdapter1,
+        authorized,
         isAuthorized: true,
       },
     },

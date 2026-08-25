@@ -8,7 +8,8 @@ export type RequirementSpenderKey =
   | "permit2"
   | "midnight"
   | "midnightBundles"
-  | "vaultExitBundlesV1";
+  | "vaultExitBundlesV1"
+  | "blueBundlesV1";
 
 /**
  * Validates that a requirement encoder spender matches one of the allowed chain addresses.
@@ -49,6 +50,7 @@ export const validateRequirementSpender = (params: {
     midnight,
     midnightBundles,
     vaultExitBundlesV1: bundles?.vaultExitBundlesV1,
+    blueBundlesV1: bundles?.blueBundlesV1,
   } satisfies Record<RequirementSpenderKey, Address | undefined>;
   const supportedSpenders = params.allowed.map((key) => addresses[key]);
 

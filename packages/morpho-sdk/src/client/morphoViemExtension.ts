@@ -3,6 +3,7 @@ import { deepFreeze } from "@morpho-org/morpho-ts";
 import type { Address, Client } from "viem";
 import {
   MorphoBlue,
+  MorphoBlueBundlesV1,
   MorphoMidnight,
   MorphoVaultV1,
   MorphoVaultV2,
@@ -59,6 +60,9 @@ function createMorphoNamespace(
 
     midnight(chainId: number) {
       return new MorphoMidnight(namespace, chainId);
+    },
+    blueBundlesV1(chainId: number) {
+      return new MorphoBlueBundlesV1(namespace, chainId);
     },
   };
 
