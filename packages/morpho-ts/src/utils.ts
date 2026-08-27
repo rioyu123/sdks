@@ -291,6 +291,7 @@ export const fromEntries = <K extends PropertyKey, T>(
 
 /**
  * Builds a record from entries, merging duplicate keys.
+ * Existing values are passed to the merger even when they are falsy or nullish.
  *
  * @param srcEntries - Iterable of key-value entries.
  * @param merger - Combines the previous value with a duplicate value.
@@ -315,7 +316,7 @@ export const mergeEntries = <K extends PropertyKey, T>(
   for (const [key, value] of srcEntries) {
     const prev = obj[key];
 
-    obj[key] = prev ? merger(prev, value) : value;
+    obj[key] = Object.hasOwn(obj, key) ? merger(prev!, value) : value;
   }
 
   return obj;

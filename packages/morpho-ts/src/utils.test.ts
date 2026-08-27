@@ -279,6 +279,61 @@ describe("keys / values / entries / fromEntries", () => {
 });
 
 describe("mergeEntries", () => {
+  test.each([0, 0n, "", false, null, undefined, Number.NaN])(
+    "passes an existing %s value to the merger",
+    (initial) => {
+      const merger = vi.fn((prev: unknown, _value: unknown) => prev);
+      const merged = mergeEntries<string, unknown>(
+        [
+          ["a", initial],
+          ["a", "next"],
+        ],
+        merger,
+      );
+
+      expect(merger).toHaveBeenCalledExactlyOnceWith(initial, "next");
+      expect(merged.a).toBe(initial);
+    },
+  );
+
+  test("keeps merging after the accumulated value becomes zero", () => {
+    const merged = mergeEntries(
+      [
+        ["a", 3],
+        ["a", 3],
+        ["a", 1],
+      ],
+      (prev, value) => prev - value,
+    );
+    expect(merged).toEqual({ a: -1 });
+  });
+
+  test("does not treat inherited properties as previous entries", () => {
+    const merger = vi.fn((prev: number, value: number) => prev + value);
+    const merged = mergeEntries(
+      [
+        ["toString", 1],
+        ["toString", 2],
+      ],
+      merger,
+    );
+
+    expect(merged).toEqual({ toString: 3 });
+    expect(merger).toHaveBeenCalledExactlyOnceWith(1, 2);
+  });
+
+  test("merges falsy values under symbol keys", () => {
+    const key = Symbol("balance");
+    const merged = mergeEntries(
+      [
+        [key, 0],
+        [key, 1],
+      ],
+      (prev) => prev,
+    );
+    expect(merged[key]).toBe(0);
+  });
+
   test("merges duplicate keys via merger", () => {
     const merged = mergeEntries<string, number>(
       [
